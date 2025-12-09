@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /bank-card-service/v1
+
+spring:
+  application:
+    name: bank-card-service
+  profiles:
+    active: local
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+logging:
+  level:
+    root: INFO
+    co.com.bankinc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true

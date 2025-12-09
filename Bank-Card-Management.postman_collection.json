@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Bank Card Management API",
+    "description": "Collection for testing Bank Card Management API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Card Management",
+      "item": [
+        {
+          "name": "1. Generate Card Number",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/card/123456/number",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "card", "123456", "number"]
+            }
+          }
+        },
+        {
+          "name": "2. Activate Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardId\": \"1234567890123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/card/enroll",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "card", "enroll"]
+            }
+          }
+        },
+        {
+          "name": "3. Block Card",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/card/1234567890123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "card", "1234567890123456"]
+            }
+          }
+        },
+        {
+          "name": "4. Recharge Balance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardId\": \"1234567890123456\",\n  \"balance\": 10000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/card/balance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "card", "balance"]
+            }
+          }
+        },
+        {
+          "name": "5. Get Balance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/card/balance/1234567890123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "card", "balance", "1234567890123456"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaction Management",
+      "item": [
+        {
+          "name": "6. Purchase Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardId\": \"1234567890123456\",\n  \"price\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/transaction/purchase",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "transaction", "purchase"]
+            }
+          }
+        },
+        {
+          "name": "7. Get Transaction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/transaction/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "transaction", "1"]
+            }
+          }
+        },
+        {
+          "name": "8. Cancel Transaction",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-card-management/v1/transaction/1/anulation",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-card-management", "v1", "transaction", "1", "anulation"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
